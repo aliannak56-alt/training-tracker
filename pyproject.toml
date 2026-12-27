@@ -1,0 +1,6 @@
+[project]
+name = "training-tracker"
+version = "0.1.0"
+description = "Track gym workouts from the terminal"
+requires-python = ">=3.13"
+dependencies = []
