@@ -1,34 +1,32 @@
 """Calculations for the training tracker. No input() and no print() in the functions."""
 
 
-# a) volume_per_exercise(workouts) -> dict[str, float]
 def volume_per_exercise(workouts: list[dict]) -> dict[str, float]:
+    """Return the total volume (weight x reps) per exercise."""
     volumes = {}
     for w in workouts:
         volume = w["weight"] * w["reps"]
         exercise = w["exercise"]
         volumes[exercise] = volumes.get(exercise,0) + volume
-    return volumes    
+    return volumes
 
 
-
-
-# b) summary_lines(volumes) -> list[str]
 def summary_lines(volumes: dict[str, float]) -> list[str]:
+    """Return one text line per exercise with its volume."""
 
     strings = []
     for name in volumes:
         s = f"{name}: {volumes[name]:.1f} kg"
         strings.append(s)
-    return strings    
+    return strings
 
 def  filter_workouts(workouts: list[dict], exercise: str) -> list[dict]:
+    """Return only the workouts of one exercise."""
     filtered = []
     for workout in workouts:
         if workout["exercise"] == exercise:
             filtered.append(workout)
-    return filtered        
-
+    return filtered
 
 
 if __name__ == "__main__":
