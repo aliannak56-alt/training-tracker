@@ -71,7 +71,7 @@ def main() -> None:
         if len(sys.argv) < 3:
             print("Usage: uv run main.py filter <exercise>")
         else:
-            exercise = sys.argv[2]
+            exercise = sys.argv[2].lower()
             print_workouts(filter_workouts(data,exercise))
     elif sys.argv[1] == "summary":
         data = load_log(DATA_PATH)
@@ -84,7 +84,7 @@ def main() -> None:
 
 
     else:                             # unbekannter Befehl
-       print("Usage: uv run main.py add|list")
+       print("Usage: uv run main.py add|list|filter|summary")
 
 
 
