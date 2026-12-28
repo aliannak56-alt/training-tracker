@@ -15,6 +15,22 @@ def ask_weight() -> float:
         if safe_float(weight) is not None and safe_float(weight) > 0 :
             return safe_float(weight)
         print("Please enter a valid number.")
+def  ask_exercise() -> str:
+    while True:
+        exercise = input("Exercise: ").strip().lower()
+        if exercise != "":
+            return exercise
+        print("Invalid exercise")
+def ask_reps() -> int:
+    while True:
+       reps = ask_int("Reps: ") 
+       if reps > 0:
+           return reps
+       print("Please enter a valid number.")
+    
+        
+
+
 
         
 
@@ -24,9 +40,9 @@ def ask_weight() -> float:
 def add_workout() -> None:
     data = load_log(DATA_PATH)
     today = date.today().isoformat()
-    exercise = input("Exercise: ").strip().lower()
+    exercise = ask_exercise()
     weight = ask_weight()
-    reps = ask_int("Reps: ")
+    reps = ask_reps()
     data.append({"date": today, "exercise": exercise, "weight": weight, "reps": reps})
     save_log(data,DATA_PATH)
 
