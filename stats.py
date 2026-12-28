@@ -15,12 +15,19 @@ def volume_per_exercise(workouts: list[dict]) -> dict[str, float]:
 
 # b) summary_lines(volumes) -> list[str]
 def summary_lines(volumes: dict[str, float]) -> list[str]:
+
     strings = []
     for name in volumes:
         s = f"{name}: {volumes[name]:.1f} kg"
         strings.append(s)
     return strings    
 
+def  filter_workouts(workouts: list[dict], exercise: str) -> list[dict]:
+    filtered = []
+    for workout in workouts:
+        if workout["exercise"] == exercise:
+            filtered.append(workout)
+    return filtered        
 
 
 
