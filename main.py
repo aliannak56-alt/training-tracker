@@ -82,7 +82,10 @@ def main() -> None:
             print(line)
     elif sys.argv[1] == "count":
         data = load_log(DATA_PATH)
-        print(f"{len(data)} workouts")
+        if len(data) == 1
+            print(f"{len(data)} workout")
+        else:
+            print(f"{len(data)} workouts")    
 
 
     else:                             # unbekannter Befehl
