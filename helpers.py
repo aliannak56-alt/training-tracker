@@ -1,10 +1,14 @@
 """Small helper functions that other programs can import."""
-
+import math
 
 def safe_float(text: str) -> float | None:
     """Return the number in text, or None if it is not a number."""
     try:
-        return float(text.replace(",", "."))
+        number = float(text.replace(",", "."))
+        if math.isfinite(number):
+            return number
+        else:
+            return None
     except ValueError:
         return None
 
