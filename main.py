@@ -5,6 +5,7 @@ from pathlib import Path
 from helpers import safe_float,ask_int
 from storage import load_log,save_log
 from stats import filter_workouts, summary_lines, volume_per_exercise
+from models import Workout
 DATA_PATH = Path(__file__).parent / "data" / "workouts.json"
 
 
@@ -38,17 +39,17 @@ def add_workout() -> None:
     exercise = ask_exercise()
     weight = ask_weight()
     reps = ask_reps()
-    data.append({"date": today, "exercise": exercise, "weight": weight, "reps": reps})
+    data.append(Workout(today,exercise,weight,reps))
     save_log(data,DATA_PATH)
 
 
-def print_workouts(workouts: list[dict]) -> None:
+def print_workouts(workouts: list[Workout]) -> None:
    """Print one line per workout."""
    if not workouts:
            print("No workouts yet")
    else:
            for workout in workouts:
-               s = f"{workout["date"]}  {workout["exercise"]}  {workout["weight"]} kg x {workout["reps"]}"
+               s = f"{workout.date}  {workout.exercise}  {workout.weight} kg x {workout.reps}"
                print(s)
 
 

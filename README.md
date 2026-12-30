@@ -35,9 +35,17 @@ squat: 450.0 kg
 ## Files
 
 - `main.py`: reads the command and talks to the user
+- `models.py`: the `Workout` dataclass
 - `stats.py`: calculates volumes and filters workouts
 - `storage.py`: loads and saves the JSON file
 - `helpers.py`: checks and converts numbers
+- `tests/`: automatic tests
+
+## Tests
+
+```
+uv run pytest
+```
 
 ## What I learned
 
