@@ -2,29 +2,31 @@
 
 from dataclasses import dataclass
 
-# a) the dataclass Workout with volume() and to_dict()
+
 @dataclass
 class Workout:
-    date : str
-    exercise : str
-    weight : float
-    reps : int
+    """One set of an exercise on one day."""
 
+    date: str
+    exercise: str
+    weight: float
+    reps: int
 
     def volume(self) -> float:
-         return self.weight * self.reps
+        """Return weight x reps."""
+        return self.weight * self.reps
 
     def to_dict(self) -> dict:
-         return {"date" : self.date , "exercise" : self.exercise , "weight" : self.weight , "reps" : self.reps}
+        """Return the workout as a dict, ready for JSON."""
+        return {
+            "date": self.date,
+            "exercise": self.exercise,
+            "weight": self.weight,
+            "reps": self.reps,
+        }
+
 
 def workout_from_dict(data: dict) -> Workout:
-     workout = Workout(data["date"],data["exercise"],data["weight"],data["reps"])
-     return workout
-         
-
-
-
-
-
-
-# b) the function workout_from_dict(data)
+    """Build a Workout from a dict with date, exercise, weight and reps."""
+    workout = Workout(data["date"], data["exercise"], data["weight"], data["reps"])
+    return workout

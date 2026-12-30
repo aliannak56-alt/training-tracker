@@ -1,5 +1,7 @@
 """Small helper functions that other programs can import."""
+
 import math
+
 
 def safe_float(text: str) -> float | None:
     """Return the number in text, or None if it is not a number."""
