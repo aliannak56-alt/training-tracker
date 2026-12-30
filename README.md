@@ -10,6 +10,7 @@ uv run main.py add               # save a new workout
 uv run main.py list              # show all workouts
 uv run main.py filter bench      # show only one exercise
 uv run main.py summary           # total volume per exercise (weight x reps)
+uv run main.py count             # number of saved workouts
 ```
 
 Example:
