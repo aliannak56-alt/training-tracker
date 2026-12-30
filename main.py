@@ -62,7 +62,7 @@ def main() -> None:
     """Read the command and run the matching function."""
     DATA_PATH.parent.mkdir(exist_ok=True)      # create data/ if it is missing
     if len(sys.argv) < 2:             # kein Befehl eingegeben
-        print("Usage: uv run main.py add|list|filter|summary")
+        print("Usage: uv run main.py add|list|filter|summary|count")
     elif sys.argv[1] == "add":
         add_workout()
     elif sys.argv[1] == "list":
@@ -80,10 +80,13 @@ def main() -> None:
         volumes = volume_per_exercise(data)
         for line in summary_lines(volumes):
             print(line)
+    elif sys.argv[1] == "count":
+        data = load_log(DATA_PATH)
+        print(f"{len(data)} workouts")
 
 
     else:                             # unbekannter Befehl
-       print("Usage: uv run main.py add|list|filter|summary")
+       print("Usage: uv run main.py add|list|filter|summary|count")
 
 
 if __name__ == "__main__":
